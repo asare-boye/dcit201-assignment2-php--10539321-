@@ -25,7 +25,7 @@ class StudentRecord
     public function setName(string $name): void
     {
         $trimmed = trim($name);
-        if($trimmed === ''){
+        if($trimmed === ' '){
             throw new InvalidArgumentException("Student Name must be provided.");
         }
         $this->name = $trimmed;
@@ -38,7 +38,11 @@ class StudentRecord
 
     public function addScore(string $courseCode, float $score): bool
     {
-        if(strlen($courseCode) !== 8 || !ctype_upper(substr($courseCode, 0, 4)) || $courseCode[4] !== '' || !ctype_digit(substr($courseCode, 5, 3))){
+        $prefix = substr($courseCode, 0, 4);
+        $space = substr($courseCode, 4, 1);
+        $number = substr($courseCode, 5, 3);
+
+        if(strlen($courseCode) !== 8 || !ctype_upper($prefix) || $space !== ' ' || !ctype_digit($number)){
             return false;
         }    
 

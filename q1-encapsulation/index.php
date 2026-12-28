@@ -29,13 +29,13 @@ echo "The student's average score is " . $record->getAverage() . "\n";
 echo "The Grade for DCIT 417 is " . $record->getGrade("DCIT 417") . "\n";
 echo "The Grade for DCIT 105 is " . $record->getGrade("DCIT 105") . "\n";
 echo "The Grade for DCIT 201 is " . $record->getGrade("DCIT 201") . "\n";
-echo "The Grade for ECONS 111 is " . $record->getGrade("ECONS 111") . "\n";
+echo "The Grade for ECONS 111 is " . $record->getGrade("ECON 111") . "\n";
 
 //Conducting Checks
 echo "Testing Encapsulation:\n";
 
 try {
-    $record->setName(" ");
+    $record->setName(' ');
 }catch (IvalidArgumentException $e){
     echo "No Student Name was provided.\n" . $e->getMessage() . "\n";
 }
