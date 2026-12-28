@@ -13,7 +13,7 @@ class StudentRecord
         $this->setName($name);
     }
 
-    private function validateStudentId(String $id): void
+    private function validateStudentId(String $studentId): void
     {
         if( strlen($studentId) !== 8 || !ctype_digit($studentId)) {
             throw new InvalidArgumentException("Studet ID must be eight (8) digits.");
@@ -62,6 +62,15 @@ class StudentRecord
     public function getCourseCount(): int
     {
         return count($this->scores);
+    }
+
+    public function getAverage(): float
+    {
+        if(empty($this->scores)){
+            return 0.0;
+        }
+
+        return round(array_sum($this->scores)/count($this->scores), 2);
     }
 
     public function getGrade(string $courseCode): string
