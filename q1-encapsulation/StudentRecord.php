@@ -1,6 +1,8 @@
 <?php
 declare(Strict_types = 1);
 
+//Name: Nana Akua Agyeibea Asare-Boye | ID Number: 10539321 | Question 1: Encapsulation
+
 class StudentRecord
 {
     public function __construct(
