@@ -14,7 +14,7 @@ class SmartPhone extends ElectronicItem
         int $warrantyMonths,
         private int $storageGb
     ){
-        parent::_construct($name, $price, $SKU, $warrantyMonths);
+        parent::__construct($name, $price, $SKU, $warrantyMonths);
     }
 
     public function getSummary(): string

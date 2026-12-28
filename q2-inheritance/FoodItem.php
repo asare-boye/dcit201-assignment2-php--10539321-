@@ -4,7 +4,7 @@ declare(strict_types=1);
 //Name: Nana Akua Agyeibea Asare-Boye | ID Number: 10539321 | Question 2: Inheritance
 
 
-require_once __DIR__ . 'Product.php';
+require_once __DIR__ . '/Product.php';
 
 class FoodItem extends Product
 {
@@ -19,7 +19,7 @@ class FoodItem extends Product
 
     public function isExpired(string $today): bool
     {
-        return $today > $this->expirationDate;
+        return $today > $this->expiryDate;
     }
 
     public function getSummary(): string
