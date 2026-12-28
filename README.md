@@ -26,6 +26,14 @@ Cannot access private property StudentRecord::$scores
 Invalid Student ID.
 Cannot modify readonly property StudentRecord::$studentId
 
+Answers: 
+1. a.Private is used to control the visibility and accessibility of the property. Only methods of the same class have the access to it.
+b. Readonly controls the editability of a property. Once initialized, it is unedittable.
+
+2. a. $studentId is public readonly because the ID of a student is a constant and the main identity marker of a student. StudentId may be needed for severral things such as Transcript Preparation etc. however it does not need to be modified. Therefore readonly works perfectly as it makes accessibility easy without and complications whiles preventing any changes.
+b. $scores is private this is sensitive data that should be accessible to outside its scope of use. Private helps to prevent external code for have access or and editable control by unauthorized users.
+
+
 Q2 - INHERITANCE
 Terminal Output
 Campus Tuck Shop 
@@ -51,6 +59,14 @@ Running Tests
 Is SmartPhone an instance of Product? Yes
 The Parent Class of SmartPhone is ElectronicItem
 The Parent Class of ElectronicItem is Product
+
+Answers:
+1.a Due to $name being declared as protected on Product Class, Product and its subclasses has access to $name. However, due to $SKU being declared as private in Product strictly limits its accessibility to only Product Class.
+
+2. PHP Fatal error:  Cannot override final method Product::getSKU() in C:\Users\agyei_pnf0n0p\.vscode-shared\dcit201-assignment2-php--10539321\dcit201-assignment2-php--10539321-\q2-inheritance\FoodItem.php on line 31
+Stack trace:
+#0 {main}
+Reason: getSKU() was marked with the final keyword in Product. Therefore, no child or sub classes can modify or override it.
 
 Q3 - POLYMORPHISM
 Terminal Output:
